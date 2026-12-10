@@ -39,6 +39,10 @@ fn get_window_shape() -> Rect<f32> {
     }
 }
 
+static DEFAULT_N_BUCKETS_X: f32 = 32f32;
+static DEFAULT_N_BUCKETS_Y: f32 = 32f32;
+static DEFAULT_N_CELLS: u32 = 1000;
+
 #[macroquad::main(window_conf)]
 async fn main() {
     rand::srand(miniquad::date::now() as u64);
@@ -55,14 +59,15 @@ async fn main() {
         rand::gen_range(-1f32, 1f32)
     );
 
-    let mut cells = Cell::random_batch(5000, Some(false), None);
+    let mut cells = Cell::random_batch(DEFAULT_N_CELLS, Some(false), None);
     
     cells.push(main_cell);
 
     let mut col_bucket_table: HashMap<Vec2<NotNan<f32>>, CollisionBucket> = HashMap::new();
     
-    let n_buckets_x: f32 = 32f32;
-    let n_buckets_y: f32 = 32f32;
+    // TODO: Make this arguments
+    let n_buckets_x: f32 = DEFAULT_N_BUCKETS_X;
+    let n_buckets_y: f32 = DEFAULT_N_BUCKETS_Y;
     
     let bucket_width = (W_WIDTH as f32) / n_buckets_x;
     let bucket_height = (W_HEIGHT as f32) / n_buckets_y;
@@ -114,6 +119,7 @@ async fn main() {
             }
         }
 
+        #[allow(non_snake_case)]
         for bucket in col_bucket_table.values() {
             bucket.draw();
             let cols = bucket.scan_collission(&cells);
