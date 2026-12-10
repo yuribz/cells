@@ -1,0 +1,8 @@
+[package]
+name = "cells"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+macroquad = "0.4.16"
+ordered-float = "5.5.1"
